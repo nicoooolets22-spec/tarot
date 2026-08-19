@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <title>观星 · TarotFlow</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header>
+    <button class="brand" data-action="home"><span class="sigil">✦</span><span>观星</span></button>
+    <nav>
+      <button data-action="home">开始探索</button>
+      <button data-action="journal">塔罗日志 <i id="journalCount">0</i></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="view active" id="homeView">
+      <div class="hero-orbit"><span>☾</span><i></i><b>✦</b></div>
+      <p class="kicker">A MOMENT OF REFLECTION</p>
+      <h1>此刻，你最想<br>看清什么？</h1>
+      <p class="lead">不是预言答案，而是借由牌面重新看见问题、资源与下一步。</p>
+      <div class="topics" id="topics"></div>
+      <button class="primary" id="beginButton" disabled>开始一次探索 <span>→</span></button>
+      <p class="privacy">所有内容只保存在当前浏览器 · 无需账号 · 无需 API Key</p>
+    </section>
+
+    <section class="view" id="questionView">
+      <div class="step-label">01 · 明确主题</div>
+      <h2>把注意力放在<br>真正重要的问题上</h2>
+      <div class="question-card">
+        <label for="questionInput">你想探索的问题</label>
+        <textarea id="questionInput" maxlength="180" placeholder="例如：我该如何理解目前的职业选择？"></textarea>
+        <div class="input-meta"><span id="questionHint">建议使用开放式问题，关注自己可以理解和行动的部分。</span><b><span id="charCount">0</span>/180</b></div>
+      </div>
+      <div class="rewrite hidden" id="rewriteBox">
+        <span>换一个更适合探索的问法</span>
+        <p id="rewriteText"></p>
+        <button id="acceptRewrite">采用这个问题</button>
+      </div>
+      <div class="actions"><button class="ghost" data-back="homeView">← 返回</button><button class="primary compact" id="confirmQuestion" disabled>确认问题 →</button></div>
+    </section>
+
+    <section class="view" id="spreadView">
+      <div class="step-label">02 · 选择牌阵</div>
+      <h2>你希望从几个角度<br>观察这个问题？</h2>
+      <div class="spread-grid">
+        <button class="spread-card selected" data-spread="single">
+          <span class="mini-spread one"><i></i></span><em>快速指引</em><strong>单牌</strong><p>聚焦当下最重要的信息与下一步。</p><small>约 2 分钟</small>
+        </button>
+        <button class="spread-card" data-spread="three">
+          <span class="mini-spread three"><i></i><i></i><i></i></span><em>深度洞察</em><strong>三牌</strong><p>从现状、阻碍与建议三个位置展开。</p><small>约 5 分钟</small>
+        </button>
+      </div>
+      <div class="actions"><button class="ghost" data-back="questionView">← 返回</button><button class="primary compact" id="enterRitual">进入洗牌仪式 →</button></div>
+    </section>
+
+    <section class="view ritual" id="ritualView">
+      <div class="ritual-copy">
+        <div class="step-label">03 · 洗牌与选择</div>
+        <h2 id="ritualTitle">静心片刻</h2>
+        <p id="ritualInstruction">记住你的问题，然后开始洗牌。</p>
+      </div>
+      <div class="spread-slots hidden" id="spreadSlots"></div>
+      <div class="deck-area">
+        <div class="shuffle-deck" id="shuffleDeck"><i></i><i></i><i></i></div>
+        <div class="fan hidden" id="cardFan"></div>
+      </div>
+      <button class="primary compact" id="shuffleButton">开始洗牌 ✦</button>
+      <button class="ghost ritual-back" data-back="spreadView">← 重新选择牌阵</button>
+    </section>
+
+    <section class="view" id="resultView">
+      <div class="result-header">
+        <div><div class="step-label">04 · 本次阅读</div><h2>牌面已经展开</h2><p id="resultQuestion"></p></div>
+        <div class="result-mark">✦</div>
+      </div>
+      <div class="revealed-cards" id="revealedCards"></div>
+      <article class="reading">
+        <div class="reading-intro"><span>综合提示</span><h3 id="readingTitle"></h3><p id="readingSummary"></p></div>
+        <div class="reading-grid" id="readingGrid"></div>
+        <div class="reflection"><span>留给你的问题</span><p id="reflectionQuestion"></p></div>
+      </article>
+      <div class="result-actions">
+        <button class="primary compact" id="saveReading">保存到塔罗日志</button>
+        <button class="ghost" id="restartReading">开始新的探索</button>
+      </div>
+      <p class="disclaimer">牌面用于自我观察与娱乐，不应替代医疗、法律、财务或其他专业建议。</p>
+    </section>
+
+    <section class="view" id="journalView">
+      <div class="journal-head"><div><div class="step-label">你的私人空间</div><h2>塔罗日志</h2><p>回看问题、牌面和当时得到的提醒。</p></div><button class="primary compact" data-action="home">＋ 新的探索</button></div>
+      <div class="journal-list" id="journalList"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
